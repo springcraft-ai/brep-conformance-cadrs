@@ -8,6 +8,6 @@ publish = false
 
 [dependencies]
 brep-protocol = "2.0.1"
-# https://github.com/rvdende/cadrs/releases/tag/v0.2.11, with `VERSION` in src/cadrs.rs.
-cadrs_kernel = { git = "https://github.com/rvdende/cadrs", rev = "ee8c6c03" }
+# https://github.com/rvdende/cadrs/releases/tag/v0.2.12, with `VERSION` in src/cadrs.rs.
+cadrs_kernel = { git = "https://github.com/rvdende/cadrs", rev = "b8d8eb1b" }
 nalgebra = { version = "0.35", default-features = false, features = ["std"] }

@@ -15,8 +15,8 @@ use cadrs_kernel::{
 };
 use nalgebra::{Matrix3, Point2, Point3, Unit, Vector3};
 
-/// https://github.com/rvdende/cadrs/releases/tag/v0.2.11, the `cadrs_kernel` rev in Cargo.toml.
-const VERSION: &str = "0.2.11";
+/// https://github.com/rvdende/cadrs/releases/tag/v0.2.12, the `cadrs_kernel` rev in Cargo.toml.
+const VERSION: &str = "0.2.12";
 
 /// The contract's linear tolerance ε, mm: a point names the edge or face within `10·ε` of it.
 const EPS: f64 = 1e-7;
@@ -61,9 +61,13 @@ fn refusal(e: KernelError) -> Refusal {
     let reason = e.message();
     match e {
         KernelError::Unsupported(_) => Refusal::unsupported(reason),
+        // (An edge whose faces meet tangentially has no corner to blend, and a chamfer's angle
+        // as wide as its faces' never reaches the second: inputs with no answer.)
         KernelError::InvalidProfile(_)
         | KernelError::InvalidParameter(_)
-        | KernelError::InvalidInput(_) => Refusal::invalid(reason),
+        | KernelError::InvalidInput(_)
+        | KernelError::TangentFaces { .. }
+        | KernelError::AngleTooWide { .. } => Refusal::invalid(reason),
         _ => Refusal::failed(reason),
     }
 }
